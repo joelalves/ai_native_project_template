@@ -53,3 +53,5 @@ rework
 
 Then compare it with your previous AI-assisted development workflow.
 
+See [docs/examples/account-lockout/](../examples/account-lockout/README.md) for what a completed spec, ADR and set of dependency-aware tickets look like filled out, if you want a concrete reference before running this exercise on your own feature.
+

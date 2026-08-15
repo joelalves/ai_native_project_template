@@ -4,6 +4,8 @@
 
 This is the default feature lifecycle.
 
+The example threaded through the steps below (account lockout) is filled out as real artifacts, not just prose, in [docs/examples/account-lockout/](../examples/account-lockout/README.md) — a completed spec, ADR and four dependency-aware tickets you can use as a reference shape.
+
 ## Step 1 — Start from the requirement
 
 Example:

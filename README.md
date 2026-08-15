@@ -59,6 +59,8 @@ The rest of the operating model lives in [`docs/guide/`](docs/guide/README.md), 
 
 Start here: **[docs/guide/README.md](docs/guide/README.md)** — the full index.
 
+Want to see it applied instead of described? **[docs/examples/](docs/examples/README.md)** has a fully filled-out spec, ADR and tracer-bullet tickets for a sample feature.
+
 Other root-level artifacts:
 
 | File | Purpose |

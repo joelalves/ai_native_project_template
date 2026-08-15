@@ -4,6 +4,8 @@
 
 The full operating model, split by topic. Read top to bottom for the complete picture, or jump straight to what you need.
 
+Want a worked example instead of prose? See **[docs/examples/](../examples/README.md)** — a fully filled-out spec, ADR and tracer-bullet tickets for a sample feature.
+
 ## Model
 
 | Guide | Covers |
