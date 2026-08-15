@@ -1,4 +1,4 @@
-# AI-Native Engineering Project Template — V2
+# AI-Native Engineering Project Template
 
 Professional repository scaffold for software developed with AI coding agents.
 
