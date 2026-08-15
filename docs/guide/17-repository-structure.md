@@ -14,6 +14,21 @@
 ├── SECURITY.md
 ├── CONTRIBUTING.md
 ├── CHANGELOG.md
+├── LICENSE
+├── .mcp.json.example
+│
+├── .claude/
+│   ├── commands/
+│   │   ├── spec.md
+│   │   ├── ticket.md
+│   │   ├── adr.md
+│   │   ├── feature.md
+│   │   ├── bugfix.md
+│   │   ├── impact-review.md
+│   │   └── validate.md
+│   ├── agents/
+│   │   └── checker.md
+│   └── settings.json
 │
 ├── ai/
 │   ├── context-fabric/
@@ -47,7 +62,9 @@
 │   ├── adr/
 │   ├── specs/
 │   ├── tickets/
-│   └── runbooks/
+│   ├── runbooks/
+│   ├── guide/
+│   └── examples/
 │
 ├── evals/
 │   ├── private/

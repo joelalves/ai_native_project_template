@@ -26,3 +26,12 @@ Apply YAGNI, keep diffs small, use TDD at agreed seams, and review against stand
 
 ## Knowledge discipline
 Persistent artifacts are the system of record; chat history is not.
+
+## Claude Code tooling in this repository
+This repository ships working Claude Code tooling that operationalizes the sections above:
+- `.claude/commands/` — `/spec`, `/ticket`, `/adr`, `/feature`, `/bugfix`, `/impact-review`, `/validate`.
+- `.claude/agents/checker.md` — a subagent implementing the Checker Node (`ai/orchestration/CHECKER_POLICY.md`); use it before converging parallel work.
+- `.claude/settings.json` — allow-lists this repo's own validation and read-only git commands.
+- `.mcp.json.example` — copy to `.mcp.json` and fill in a real MCP server if you adopt one for the structural-memory role.
+
+See `docs/guide/23-using-claude-code.md` for how these fit together.

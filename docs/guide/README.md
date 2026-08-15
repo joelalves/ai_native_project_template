@@ -46,3 +46,4 @@ Want a worked example instead of prose? See **[docs/examples/](../examples/READM
 | [20 · Minimal Adoption Path](20-adoption-path.md) | Five levels of adoption, from foundation to full measurement |
 | [21 · Recommended First Real Exercise](21-first-exercise.md) | A contained first exercise to run the whole loop once before betting a real feature on it |
 | [22 · Golden Path Summary](22-golden-path-summary.md) | The entire model as one diagram |
+| [23 · Using This Template with Claude Code](23-using-claude-code.md) | The `.claude/` slash commands, checker subagent, settings and MCP wiring that operationalize this model in Claude Code |

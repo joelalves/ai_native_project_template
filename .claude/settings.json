@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(make validate)",
+      "Bash(make eval-smoke)",
+      "Bash(python3 scripts/validate_project.py)",
+      "Bash(python3 scripts/eval_smoke.py)",
+      "Bash(git status)",
+      "Bash(git status:*)",
+      "Bash(git diff)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ]
+  }
+}

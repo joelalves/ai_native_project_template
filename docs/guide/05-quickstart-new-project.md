@@ -20,6 +20,8 @@ my-project/
 ├── AI_PRINCIPLES.md
 ├── CLAUDE.md
 ├── SECURITY.md
+├── .mcp.json.example
+├── .claude/
 ├── ai/
 ├── docs/
 ├── evals/
@@ -27,6 +29,8 @@ my-project/
 ├── wiki/
 └── src/
 ```
+
+If you're using Claude Code, `.claude/` already ships working slash commands (`/spec`, `/ticket`, `/adr`, `/feature`, `/bugfix`, `/impact-review`, `/validate`) and a `checker` subagent — see [23 · Using This Template with Claude Code](23-using-claude-code.md). Nothing further to configure for Step 4 below beyond that guide.
 
 Initialize version control if required:
 

@@ -1,5 +1,22 @@
 # Changelog
 
+## Claude Code Optimization
+
+### Added
+- `.claude/commands/` — `/spec`, `/ticket`, `/adr`, `/feature`, `/bugfix`, `/impact-review`, `/validate`
+- `.claude/agents/checker.md` — Checker Node as a real subagent
+- `.claude/settings.json` — allow-lists this repo's own validation and read-only git commands
+- `.mcp.json.example` — placeholder wiring for a structural-memory MCP server
+- `docs/guide/23-using-claude-code.md`
+- `docs/examples/account-lockout/` — filled-out spec, ADR and tracer-bullet tickets
+- `docs/guide/` — the former single `README.md` split by topic, with an index
+- `.github/workflows/validate.yml`, `LICENSE`
+
+### Changed
+- `CLAUDE.md` — added a pointer section to the new Claude Code tooling
+- `scripts/validate_project.py` — YAML syntax checks, router-provider consistency, unresolved-placeholder detection
+- `README.md` — trimmed to an entry point pointing at `docs/guide/`
+
 ## Context Fabric / Structural Memory
 
 ### Added

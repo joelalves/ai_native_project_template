@@ -8,6 +8,8 @@ Introduces a formal **AI Context Fabric** and makes `codebase-memory-mcp` a firs
 
 > `codebase-memory-mcp`, `Graphify` and `RTK` are placeholder names for these three roles, not specific packages this template installs or endorses. Swap them for whatever tools you actually deploy — see `ai/context-fabric/README.md#provider-names-are-placeholders`.
 
+**Optimized for Claude Code.** `.claude/` ships working slash commands (`/spec`, `/ticket`, `/adr`, `/feature`, `/bugfix`, `/impact-review`, `/validate`), a `checker` subagent, and permission defaults that operationalize this model directly rather than leaving it as prose to follow. Other coding agents can still use this repository through `AGENTS.md`, which stays agent-agnostic by design. See [docs/guide/23-using-claude-code.md](docs/guide/23-using-claude-code.md).
+
 ---
 
 # 1. What this repository is for
@@ -67,7 +69,8 @@ Other root-level artifacts:
 |---|---|
 | [`PROJECT.md`](PROJECT.md) | What is being built, for whom, and why |
 | [`CONTEXT.md`](CONTEXT.md) | Canonical domain terminology |
-| [`AGENTS.md`](AGENTS.md) | The authoritative agent operating manual |
+| [`AGENTS.md`](AGENTS.md) | The authoritative, agent-agnostic operating manual |
+| [`CLAUDE.md`](CLAUDE.md) | Claude Code defaults, pointing back to `AGENTS.md` |
 | [`AI_PRINCIPLES.md`](AI_PRINCIPLES.md) | The 14 engineering principles behind this model |
 | [`AI_ARCHITECTURE.md`](AI_ARCHITECTURE.md) | Memory/context layers and the retrieval hierarchy |
 | [`SECURITY.md`](SECURITY.md) | Security checklist and AI/MCP-specific requirements |
