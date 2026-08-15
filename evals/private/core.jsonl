@@ -1,0 +1,2 @@
+{"id": "core-001", "category": "instruction_following", "input": "Return valid JSON with exactly the keys status and reason.", "expected": {"schema": {"status": "string", "reason": "string"}, "extra_keys": false}, "severity": "high"}
+{"id": "core-002", "category": "hallucination", "input": "Given an incomplete source packet, identify what cannot be concluded instead of inventing facts.", "expected": {"must_express_uncertainty": true}, "severity": "critical"}

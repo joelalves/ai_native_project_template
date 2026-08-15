@@ -1,0 +1,17 @@
+# Project-owned integration contract — adapt to the exact provider/version deployed.
+provider: codebase-memory-mcp
+role: [structural_memory, token_efficient_code_retrieval, impact_analysis]
+scope:
+  repository_root: ../../../../
+  include: [src/**, tests/**]
+  exclude: [.git/**, node_modules/**, dist/**, build/**, .env*, secrets/**, tmp/**]
+freshness:
+  preferred_mode: incremental
+  require_refresh_on: [branch_switch, large_rebase, bulk_refactor]
+  require_fresh_index_for: [release_impact_analysis, security_blast_radius, architecture_change_review]
+agent_routing:
+  use_first_for: [callers, callees, dependencies, implementations, route_tracing, blast_radius, structural_navigation]
+verification:
+  exact_implementation: source
+  behavior: tests
+  release_impact: [source, tests, git_diff]

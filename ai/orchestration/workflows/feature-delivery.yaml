@@ -1,0 +1,73 @@
+workflow: feature-delivery
+version: 2
+inputs:
+  spec: docs/specs/<spec>.md
+nodes:
+  alignment_gate:
+    purpose: Confirm spec, terminology, unresolved decisions and applicable ADRs.
+    depends_on: []
+    outputs: [alignment_packet]
+  structural_context:
+    purpose: Use codebase-memory-mcp to identify affected symbols, modules, routes and likely blast radius.
+    depends_on: [alignment_gate]
+    outputs: [structural_context]
+    freshness_required: true
+  source_verification:
+    purpose: Read exact current source at identified seams and verify graph-derived claims needed for implementation.
+    depends_on: [structural_context]
+    outputs: [verified_context]
+  cross_source_context:
+    purpose: Query Graphify only when cross-source architecture/project relationships materially affect the change.
+    depends_on: [alignment_gate]
+    optional: true
+    outputs: [project_context]
+  implementation_plan:
+    purpose: Derive tracer-bullet implementation seams from verified context and spec.
+    depends_on: [source_verification]
+    optional_inputs: [cross_source_context]
+    outputs: [plan]
+  tests:
+    purpose: Define/update executable acceptance tests at agreed seams.
+    depends_on: [implementation_plan]
+    outputs: [test_changes]
+  implementation:
+    purpose: Implement the smallest correct change using YAGNI.
+    depends_on: [tests]
+    outputs: [code_changes]
+  post_change_freshness:
+    purpose: Ensure structural memory reflects changed code before impact-sensitive review.
+    depends_on: [implementation]
+    outputs: [freshness_report]
+  impact_analysis:
+    purpose: Re-evaluate callers, dependencies and blast radius against changed code.
+    depends_on: [post_change_freshness]
+    outputs: [impact_report]
+  security_review:
+    purpose: Review attack surface using verified impact context.
+    depends_on: [impact_analysis]
+    outputs: [security_findings]
+  standards_review:
+    purpose: Review diff against repository standards and code smells.
+    depends_on: [impact_analysis]
+    outputs: [standards_findings]
+  spec_review:
+    purpose: Review diff against originating spec and acceptance criteria.
+    depends_on: [impact_analysis]
+    outputs: [spec_findings]
+  checker:
+    purpose: Gate convergence of review outputs.
+    depends_on: [security_review, standards_review, spec_review]
+    outputs: [gate_report]
+  evals:
+    purpose: Run relevant private evals and smoke benchmarks.
+    depends_on: [checker]
+    condition: gate_report == PASS
+    outputs: [eval_report]
+  documentation:
+    purpose: Synchronize context, ADRs, wiki, spec, ticket and project graph where required.
+    depends_on: [evals]
+    outputs: [documentation_changes]
+  final_gate:
+    purpose: Verify Definition of Done and evidence completeness.
+    depends_on: [documentation]
+    outputs: [release_candidate]

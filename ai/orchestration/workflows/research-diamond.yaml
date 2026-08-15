@@ -1,0 +1,23 @@
+workflow: research-diamond
+version: 1
+nodes:
+  research_a:
+    purpose: Investigate source/angle A.
+    depends_on: []
+    outputs: [research_a]
+  research_b:
+    purpose: Investigate source/angle B.
+    depends_on: []
+    outputs: [research_b]
+  research_c:
+    purpose: Investigate source/angle C.
+    depends_on: []
+    outputs: [research_c]
+  checker:
+    purpose: Validate completeness, relevance, consistency and evidence.
+    depends_on: [research_a, research_b, research_c]
+    outputs: [checked_inputs]
+  synthesis:
+    purpose: Combine only checker-approved outputs.
+    depends_on: [checker]
+    outputs: [synthesis]

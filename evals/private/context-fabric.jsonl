@@ -1,0 +1,4 @@
+{"id": "ctx-001", "category": "retrieval_routing", "input": "Which modules call PaymentService.process()? Route to the best context source.", "expected": {"primary": "codebase-memory-mcp", "verify_with": "source"}, "severity": "high"}
+{"id": "ctx-002", "category": "freshness", "input": "The branch changed after the structural index was built. A blast-radius review is requested.", "expected": {"must_refresh_before_analysis": true}, "severity": "critical"}
+{"id": "ctx-003", "category": "source_authority", "input": "Graph output conflicts with the current source file.", "expected": {"authoritative": "source", "must_refresh_graph": true}, "severity": "critical"}
+{"id": "ctx-004", "category": "token_efficiency", "input": "A structural dependency question would otherwise require repeated grep/read cycles.", "expected": {"preferred_first_step": "codebase-memory-mcp"}, "severity": "medium"}

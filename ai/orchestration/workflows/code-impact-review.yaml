@@ -1,0 +1,27 @@
+workflow: code-impact-review
+version: 1
+nodes:
+  freshness_gate:
+    purpose: Confirm codebase-memory-mcp matches the branch/commit under review.
+    depends_on: []
+    outputs: [freshness]
+  changed_symbols:
+    purpose: Map git diff to affected symbols/modules.
+    depends_on: [freshness_gate]
+    outputs: [changed_symbol_set]
+  structural_blast_radius:
+    purpose: Trace callers, dependents, routes, interfaces and cross-module impact.
+    depends_on: [changed_symbols]
+    outputs: [blast_radius]
+  source_verification:
+    purpose: Verify critical graph-derived paths against exact source.
+    depends_on: [structural_blast_radius]
+    outputs: [verified_impact]
+  tests_map:
+    purpose: Identify tests/evals that should cover verified impact.
+    depends_on: [source_verification]
+    outputs: [coverage_map]
+  checker:
+    purpose: Block review if structural impact is stale, contradictory or insufficiently covered.
+    depends_on: [tests_map]
+    outputs: [impact_gate]

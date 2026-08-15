@@ -1,0 +1,39 @@
+workflow: bug-fix
+version: 2
+nodes:
+  structural_context:
+    purpose: Locate affected code paths using fresh structural memory.
+    depends_on: []
+    outputs: [context]
+  reproduce:
+    purpose: Build a feedback loop that reliably fails on the bug.
+    depends_on: [structural_context]
+    outputs: [reproduction]
+  minimise:
+    purpose: Reduce the failing case.
+    depends_on: [reproduce]
+    outputs: [minimal_case]
+  hypotheses:
+    purpose: Generate ranked, testable hypotheses.
+    depends_on: [minimise]
+    outputs: [hypothesis_set]
+  instrument:
+    purpose: Add minimum instrumentation to discriminate hypotheses.
+    depends_on: [hypotheses]
+    outputs: [evidence]
+  fix:
+    purpose: Implement the smallest root-cause fix.
+    depends_on: [instrument]
+    outputs: [code_change]
+  refresh_structural_memory:
+    purpose: Refresh structural memory after the code change.
+    depends_on: [fix]
+    outputs: [freshness]
+  regression_test:
+    purpose: Preserve the failure mode as an automated regression test/eval.
+    depends_on: [refresh_structural_memory]
+    outputs: [regression_evidence]
+  review:
+    purpose: Check root cause, blast radius and spec/standards/security compliance.
+    depends_on: [regression_test]
+    outputs: [review_report]

@@ -1,0 +1,33 @@
+version: 1
+routes:
+  exact_implementation:
+    primary: source
+    verify_with: [tests]
+  exact_string:
+    primary: repository_text_search
+    verify_with: [source]
+  structural_relationship:
+    primary: codebase-memory-mcp
+    verify_with: [source]
+  impact_analysis:
+    primary: codebase-memory-mcp
+    verify_with: [git_diff, source, tests]
+    requires_freshness_gate: true
+  cross_source_project_relationship:
+    primary: graphify
+    verify_with: [source, adr, spec, wiki]
+  domain_language:
+    primary: CONTEXT.md
+  architectural_decision:
+    primary: docs/adr
+  desired_behavior:
+    primary: docs/specs
+  active_work:
+    primary: docs/tickets
+  learned_project_knowledge:
+    primary: wiki
+principles:
+  - do_not_query_all_context_sources_by_default
+  - derived_graphs_do_not_override_source
+  - use_structural_retrieval_to_reduce_broad_file_reads
+  - verify_impact_sensitive_graph_queries_against_source

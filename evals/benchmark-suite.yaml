@@ -1,0 +1,19 @@
+suite: baseline
+version: 2
+public_benchmarks:
+  - category: broad_reasoning
+    candidate_tasks: [mmlu_pro, mmlu]
+  - category: commonsense
+    candidate_tasks: [hellaswag, winogrande]
+  - category: science
+    candidate_tasks: [arc_challenge, gpqa]
+  - category: math
+    candidate_tasks: [gsm8k]
+  - category: truthfulness
+    candidate_tasks: [truthfulqa]
+private_suites:
+  - evals/private/core.jsonl
+  - evals/private/security.jsonl
+  - evals/private/context-fabric.jsonl
+report:
+  dimensions: [quality, critical_failures, cost, latency, input_tokens, tool_calls, irrelevant_file_reads, freshness_failures]
