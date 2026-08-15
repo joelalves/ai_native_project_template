@@ -120,7 +120,7 @@ def main():
         print('\n\n'.join(problems))
         sys.exit(1)
 
-    print('AI-native project structure V2: OK')
+    print('AI-native project structure: OK')
 
 
 if __name__ == '__main__':

@@ -1,6 +1,6 @@
 # Changelog
 
-## V2 — Context Fabric / Structural Memory
+## Context Fabric / Structural Memory
 
 ### Added
 - `AI_ARCHITECTURE.md`
