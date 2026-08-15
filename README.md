@@ -6,6 +6,8 @@ This repository is not a prompt pack. It defines an **AI-Native Software Enginee
 
 Introduces a formal **AI Context Fabric** and makes `codebase-memory-mcp` a first-class component for **Live Structural Code Memory + Token-Efficient Code Retrieval**. Graphify remains complementary as the **Cross-Source Project Knowledge Graph**, while RTK handles **Token-Efficient Shell / Tool Output**.
 
+> `codebase-memory-mcp`, `Graphify` and `RTK` are placeholder names for these three roles, not specific packages this template installs or endorses. Swap them for whatever tools you actually deploy — see `ai/context-fabric/README.md#provider-names-are-placeholders`.
+
 ---
 
 # 1. What this repository is for

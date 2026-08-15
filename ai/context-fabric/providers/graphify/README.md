@@ -1,5 +1,7 @@
 # Graphify
 
+> Placeholder provider name. See `ai/context-fabric/README.md#provider-names-are-placeholders` — swap for the actual cross-source project knowledge graph tool this project deploys.
+
 ## Role
 **Cross-Source Project Knowledge Graph**
 

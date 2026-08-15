@@ -1,5 +1,7 @@
 # RTK / Token-Efficient Shell Policy
 
+> Placeholder provider name. See `ai/context-fabric/README.md#provider-names-are-placeholders` — swap for the actual token-efficient shell/output tool this project deploys.
+
 ## Role
 **Token-Efficient Tool/Shell Output**
 

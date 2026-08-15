@@ -1,5 +1,7 @@
 # codebase-memory-mcp
 
+> Placeholder provider name. See `ai/context-fabric/README.md#provider-names-are-placeholders` — swap for the actual live-structural-code tool this project deploys.
+
 ## Role
 **Live Structural Code Memory + Token-Efficient Code Retrieval**
 
