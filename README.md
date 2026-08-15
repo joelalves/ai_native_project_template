@@ -79,7 +79,17 @@ Other root-level artifacts:
 
 ---
 
-# 3. Validate the repository
+# 3. Start a new project from this template
+
+```bash
+python3 scripts/create_project.py ../my-project --name "My Project"
+```
+
+Copies this template into `../my-project` (minus `.git` and build artifacts), fills the name into `PROJECT.md`, and runs `git init` + an initial commit. See [docs/guide/05-quickstart-new-project.md](docs/guide/05-quickstart-new-project.md), Step 1, for flags and the manual alternative.
+
+---
+
+# 4. Validate the repository
 
 ```bash
 make validate

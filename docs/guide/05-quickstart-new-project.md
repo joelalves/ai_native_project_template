@@ -6,9 +6,37 @@ This is the recommended path when starting a project from zero.
 
 ## Step 1 — Copy the template
 
-Copy the contents of this repository into the root of the new project.
+Copy the contents of this repository into the root of the new project. Two ways to do this:
 
-Expected starting point:
+**Automated** — from this template's root, run `scripts/create_project.py`:
+
+```bash
+python3 scripts/create_project.py ../my-project --name "My Project"
+```
+
+This copies the template (excluding `.git` and build/cache artifacts), fills the given name into `PROJECT.md`, runs `git init` + an initial commit, and validates the result. Flags:
+
+```text
+--name "<name>"   fill **Name:** in PROJECT.md (optional)
+--no-example      skip copying docs/examples/
+--no-git          skip git init / initial commit
+```
+
+Or via `make`:
+
+```bash
+make new-project TARGET=../my-project NAME="My Project"
+```
+
+**Manual** — copy the files yourself, then:
+
+```bash
+git init
+git add .
+git commit -m "chore: initialize AI-native engineering structure"
+```
+
+Expected starting point either way:
 
 ```text
 my-project/
@@ -31,14 +59,6 @@ my-project/
 ```
 
 If you're using Claude Code, `.claude/` already ships working slash commands (`/spec`, `/ticket`, `/adr`, `/feature`, `/bugfix`, `/impact-review`, `/validate`) and a `checker` subagent — see [23 · Using This Template with Claude Code](23-using-claude-code.md). Nothing further to configure for Step 4 below beyond that guide.
-
-Initialize version control if required:
-
-```bash
-git init
-git add .
-git commit -m "chore: initialize AI-native engineering structure"
-```
 
 ## Step 2 — Define the project
 

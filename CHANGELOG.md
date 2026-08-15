@@ -1,5 +1,14 @@
 # Changelog
 
+## Project Scaffolding Script
+
+### Added
+- `scripts/create_project.py` — copies this template into a target directory, fills `PROJECT.md`'s name, runs `git init` + initial commit, and validates the result
+- `make new-project TARGET=... NAME=...`
+
+### Changed
+- `docs/guide/05-quickstart-new-project.md`, `README.md` — document the automated path alongside the manual one
+
 ## Claude Code Optimization
 
 ### Added
